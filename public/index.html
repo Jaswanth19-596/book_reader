@@ -12,7 +12,8 @@
 <main class="workspace">
 <section class="reader" aria-label="PDF reader">
 <div class="toolbar"><span class="filename" id="filename">The art of paying attention</span>
-<div class="controls"><button id="prev" aria-label="Previous page" disabled>‹</button><input id="pageNumber" aria-label="Page number" value="1" inputmode="numeric"><span id="pages">/ 1</span><button id="next" aria-label="Next page" disabled>›</button><button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in">＋</button>
+<button class="mobile-only" id="openMeaning" aria-controls="meaningPanel" aria-expanded="false">Meaning</button>
+<div class="controls"><span class="mobile-only">Page</span><button id="prev" aria-label="Previous page" disabled>‹</button><input id="pageNumber" aria-label="Page number" value="1" inputmode="numeric"><span id="pages">/ 1</span><button id="next" aria-label="Next page" disabled>›</button><button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in">＋</button>
 </div>
 </div>
 <div class="reader-scroll" id="drop">
@@ -26,10 +27,10 @@
 <footer>Try it: select “serendipity” to explore its meaning. Then open your own PDF.</footer>
 </div>
 </div>
-<div class="hint" id="hint">Select a word, sentence, or paragraph to understand it in context.</div>
+<div class="reading-footer"><button hidden id="bookmark" aria-pressed="false">Mark my place</button><div class="hint" id="hint">Select a word, sentence, or paragraph to understand it in context.</div></div>
 </section>
-<aside aria-label="Meanings">
-<div class="tabs"><button id="meaningTab" class="active">Meaning</button><button id="savedTab">Saved selections <span id="count">0</span></button>
+<aside id="meaningPanel" aria-label="Meanings">
+<div class="tabs"><button id="meaningTab" class="active">Meaning</button><button id="savedTab">Saved selections <span id="count">0</span></button><button class="mobile-only" id="closeMeaning" aria-label="Close meanings">Close</button>
 </div>
 <form id="lookupBar"><input id="manualWord" aria-label="Text to explain" placeholder="Type a word, sentence, or paragraph…" maxlength="12000"><button aria-label="Look up word">↗</button>
 </form>
@@ -63,7 +64,7 @@
 <div class="dialog-actions"><button id="exportBackup">Download cloud backup</button><button id="exportBrowser">Download old browser data</button><button id="importBackup">Import backup</button></div>
 <input type="file" id="backupFile" accept="application/json,.json" hidden>
 <details><summary>Recently removed</summary><div id="removedList"></div></details>
-<p>PDF files and reading position are not yet saved. Your OpenCode API key remains a separate browser setting.</p>
+<p>Reading positions are saved in this browser. Reopen the same PDF to resume. Use “Mark my place” to keep a specific spot until you remove the mark. Your OpenCode API key remains a separate browser setting.</p>
 <div class="dialog-actions"><button id="closeCloud">Close</button></div>
 </dialog>
 <div id="toast" role="status">

@@ -3,3 +3,33 @@
 
 .remember{display:flex;align-items:center;gap:8px}.remember input{width:auto}.dialog-actions{flex-wrap:wrap}#connectionStatus{color:var(--ink)}
 #cloudDialog{max-height:90vh;overflow:auto}#storageStatus{padding:10px;background:#eef3ff;border-radius:7px}#cloudEmail{overflow-wrap:anywhere}details{margin-top:24px}summary{cursor:pointer}#removedList .saved-row{overflow:auto}@media(max-width:420px){header{padding:0 8px}.brand .mark{display:none}.brand b{font-size:21px}.actions{gap:4px}.actions button{font-size:12px;padding:8px}}
+
+.mobile-only { display:none }
+@media (max-width:680px) {
+  .mobile-only { display:inline-block }
+  body { display:flex; flex-direction:column; height:100vh; height:100dvh }
+  header { flex:none; height:54px }
+  .workspace { display:flex; flex:1; min-height:0 }
+  .reader { width:100% }
+  .toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; height:auto; padding:6px 10px; background:white }
+  .filename { max-width:none }
+  #openMeaning { color:var(--blue); padding:7px 12px }
+  .controls { grid-column:1/-1; gap:3px; font-size:14px }
+  .controls button { min-width:34px; height:36px }
+  .controls input { font-size:16px }
+  #minus { margin-left:auto }
+  #zoom { min-width:38px; text-align:center; font-variant-numeric:tabular-nums }
+  .reader-scroll { height:auto; padding:10px }
+  .hint { padding:6px 10px }
+  #meaningPanel { display:none; position:fixed; inset:auto 0 0; max-height:60vh; max-height:60dvh; z-index:5; border-radius:18px 18px 0 0; box-shadow:0 -5px 30px #24374c33; padding:0 18px max(18px,env(safe-area-inset-bottom)); overscroll-behavior:contain; overflow-wrap:anywhere }
+  #meaningPanel.open { display:block }
+  .tabs { position:sticky; top:0; background:white; gap:16px; align-items:center; margin-bottom:16px; z-index:1 }
+  .tabs button { padding:14px 0 }
+  #closeMeaning { margin-left:auto }
+  #manualWord { font-size:16px }
+}
+
+.reading-footer { display:flex; align-items:center; justify-content:center; gap:8px; padding:4px 8px; border-top:1px solid var(--line) }
+.reading-footer .hint { border:0 }
+#bookmark { flex:none; font-size:13px }
+#bookmark[aria-pressed="true"] { color:var(--blue); background:#eef3ff }
